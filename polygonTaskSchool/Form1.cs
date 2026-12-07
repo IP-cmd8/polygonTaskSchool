@@ -22,7 +22,8 @@ namespace polygonTaskSchool
     {
         ByDefenition,
         Jarvis,
-        ComparisonTable
+        ComparisonTable,
+        JarvisTable
     }
 
     public partial class Form1 : Form
@@ -31,8 +32,9 @@ namespace polygonTaskSchool
         ShapeType currentShape = ShapeType.Circle;
         AlgorithmType currentAlgorithm = AlgorithmType.ByDefenition;
         int[] byDefenitionTime = new int[10];
-        int[] jarvisTime = new int[10];
+        int[] jarvisTime = new int[5000];
         bool alreadyCalculated = false;
+        bool alreadyCalculatedJarvis = false;
         int lastX, lastY;
         bool movingHull = false;
         public Form1()
@@ -112,6 +114,27 @@ namespace polygonTaskSchool
                 G.DrawLine(new Pen(Color.Black), 130, 80, 125, 90);
                 G.DrawLine(new Pen(Color.Black), 130, 80, 135, 90);
             }
+            else if(currentAlgorithm == AlgorithmType.JarvisTable)
+            {
+                int maxTime = Math.Max(byDefenitionTime.Max(), jarvisTime.Max());
+                G.DrawLine(new Pen(Color.Black), 130, 600, 1430, 600);
+                G.DrawLine(new Pen(Color.Black), 130, 600, 130, 80);
+                for (int i = 1; i < 100; i++)
+                {
+                    G.DrawLine(new Pen(Color.Red), 13 * i + 117, 600 - (float)jarvisTime[i - 1] / maxTime * 500, 13 * i + 13 + 117, 600 - (float)jarvisTime[i] / maxTime * 500);
+
+                }
+                for (int i = 1; i <= 10; i++)
+                {
+                    G.DrawString((500 * i).ToString(), new Font("Arial", 10), Brushes.Black, 130 * i + 117 - 10, 610);
+                }
+                G.DrawString(maxTime + " мс", new Font("Arial", 10), Brushes.Black, 70, 80);
+                G.DrawString("0", new Font("Arial", 10), Brushes.Black, 118, 590);
+                G.DrawLine(new Pen(Color.Black), 1430, 600, 1420, 595);
+                G.DrawLine(new Pen(Color.Black), 1430, 600, 1420, 605);
+                G.DrawLine(new Pen(Color.Black), 130, 80, 125, 90);
+                G.DrawLine(new Pen(Color.Black), 130, 80, 135, 90);
+            }
             else
             {
                 for (int i = 0; i < shapes.Count; i++)
@@ -152,6 +175,9 @@ namespace polygonTaskSchool
                     break;
                 case AlgorithmType.ComparisonTable:
                     drawHullComparisonTable(e);
+                    break;
+                case AlgorithmType.JarvisTable:
+                    drawHullJarvisTable(e);
                     break;
             }
         }
@@ -248,6 +274,31 @@ namespace polygonTaskSchool
                 shapes = shapesSave;
             }
         }
+        private void drawHullJarvisTable(Graphics G)
+        {
+            if (!alreadyCalculatedJarvis)
+            {
+                alreadyCalculatedJarvis = true;
+                Graphics g = Graphics.FromImage(new Bitmap(600, 600));
+                List<Shape> shapesSave = shapes;
+                Random rnd = new Random();
+                Stopwatch sw = new Stopwatch();
+                for (int i = 50; i <= 5000; i += 50)
+                {
+                    shapes = new List<Shape>();
+                    for (int j = 0; j < i; j++)
+                    {
+                        shapes.Add(new Circle(rnd.Next(0, 500), rnd.Next(0, 500)));
+                    }
+                    sw.Restart();
+                    sw.Start();
+                    drawHullJarvis(g);
+                    sw.Stop();
+                    jarvisTime[(i - 50) / 50] = (int)sw.ElapsedMilliseconds;
+                }
+            }
+        }
+                    
         private void drawHullJarvis(Graphics G)
         {
             if (shapes.Count >= 3)
@@ -302,11 +353,12 @@ namespace polygonTaskSchool
         }
         private void Form1_MouseDown(object sender, MouseEventArgs e)
         {
+            if(currentAlgorithm == AlgorithmType.ComparisonTable) { return; }
             if (e.Button == MouseButtons.Left) // добавление
             {
                 lastX = e.X;
                 lastY = e.Y;
-               
+
                 bool flag = false;
                 foreach (Shape shape in shapes)
                 {
@@ -324,7 +376,7 @@ namespace polygonTaskSchool
                         shapes.Add(temp);
                         Refresh();
                         if (!temp.IsConnected)
-                        {            
+                        {
                             shapes.Remove(temp);
                             movingHull = true;
                         }
@@ -335,25 +387,27 @@ namespace polygonTaskSchool
                         Refresh();
                     }
                 }
-                else if (e.Button == MouseButtons.Right) // удаление 
-                {
-                    
-                    for (int i = shapes.Count - 1; i >= 0; i--)
-                    {
-                        if (shapes[i].IsInside(e.X, e.Y))
-                        {
-                            shapes.RemoveAt(i);
-                            Refresh();
-                            break;
-                        }
+            }
+            else if (e.Button == MouseButtons.Right) // удаление 
+            {
 
+                for (int i = shapes.Count - 1; i >= 0; i--)
+                {
+                    if (shapes[i].IsInside(e.X, e.Y))
+                    {
+                        shapes.RemoveAt(i);
+                        Refresh();
+                        break;
                     }
+
                 }
             }
+            
         }
 
         private void Form1_MouseUp(object sender, MouseEventArgs e)
         {
+            if(currentAlgorithm == AlgorithmType.ComparisonTable) { return; }
             movingHull = false;
             foreach (Shape shape in shapes)
             {
@@ -386,6 +440,11 @@ namespace polygonTaskSchool
         private void comparisonTableToolStripMenuItem_Click(object sender, EventArgs e)
         {
             currentAlgorithm = AlgorithmType.ComparisonTable;
+        }
+
+        private void jarvisTableToolStripMenuItem_Click(object sender, EventArgs e)
+        {
+            currentAlgorithm = AlgorithmType.JarvisTable;
         }
 
         private void Form1_MouseMove(object sender, MouseEventArgs e)

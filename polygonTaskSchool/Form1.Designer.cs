@@ -37,6 +37,7 @@
             this.byDefenitionToolStripMenuItem = new System.Windows.Forms.ToolStripMenuItem();
             this.jarvisToolStripMenuItem = new System.Windows.Forms.ToolStripMenuItem();
             this.comparisonTableToolStripMenuItem = new System.Windows.Forms.ToolStripMenuItem();
+            this.jarvisTableToolStripMenuItem = new System.Windows.Forms.ToolStripMenuItem();
             this.menuStrip1.SuspendLayout();
             this.SuspendLayout();
             // 
@@ -50,7 +51,7 @@
             this.menuStrip1.Location = new System.Drawing.Point(0, 0);
             this.menuStrip1.Name = "menuStrip1";
             this.menuStrip1.Padding = new System.Windows.Forms.Padding(5, 2, 0, 2);
-            this.menuStrip1.Size = new System.Drawing.Size(800, 30);
+            this.menuStrip1.Size = new System.Drawing.Size(800, 28);
             this.menuStrip1.TabIndex = 1;
             this.menuStrip1.Text = "menuStrip1";
             // 
@@ -67,21 +68,21 @@
             // circleToolStripMenuItem
             // 
             this.circleToolStripMenuItem.Name = "circleToolStripMenuItem";
-            this.circleToolStripMenuItem.Size = new System.Drawing.Size(224, 26);
+            this.circleToolStripMenuItem.Size = new System.Drawing.Size(145, 26);
             this.circleToolStripMenuItem.Text = "Circle";
             this.circleToolStripMenuItem.Click += new System.EventHandler(this.circleToolStripMenuItem_Click);
             // 
             // squareToolStripMenuItem
             // 
             this.squareToolStripMenuItem.Name = "squareToolStripMenuItem";
-            this.squareToolStripMenuItem.Size = new System.Drawing.Size(224, 26);
+            this.squareToolStripMenuItem.Size = new System.Drawing.Size(145, 26);
             this.squareToolStripMenuItem.Text = "Square";
             this.squareToolStripMenuItem.Click += new System.EventHandler(this.squareToolStripMenuItem_Click);
             // 
             // triangleToolStripMenuItem
             // 
             this.triangleToolStripMenuItem.Name = "triangleToolStripMenuItem";
-            this.triangleToolStripMenuItem.Size = new System.Drawing.Size(224, 26);
+            this.triangleToolStripMenuItem.Size = new System.Drawing.Size(145, 26);
             this.triangleToolStripMenuItem.Text = "Triangle";
             this.triangleToolStripMenuItem.Click += new System.EventHandler(this.triangleToolStripMenuItem_Click);
             // 
@@ -90,7 +91,8 @@
             this.algorithmToolStripMenuItem.DropDownItems.AddRange(new System.Windows.Forms.ToolStripItem[] {
             this.byDefenitionToolStripMenuItem,
             this.jarvisToolStripMenuItem,
-            this.comparisonTableToolStripMenuItem});
+            this.comparisonTableToolStripMenuItem,
+            this.jarvisTableToolStripMenuItem});
             this.algorithmToolStripMenuItem.Name = "algorithmToolStripMenuItem";
             this.algorithmToolStripMenuItem.Size = new System.Drawing.Size(90, 24);
             this.algorithmToolStripMenuItem.Text = "Algorithm";
@@ -115,6 +117,13 @@
             this.comparisonTableToolStripMenuItem.Size = new System.Drawing.Size(224, 26);
             this.comparisonTableToolStripMenuItem.Text = "Comparison table";
             this.comparisonTableToolStripMenuItem.Click += new System.EventHandler(this.comparisonTableToolStripMenuItem_Click);
+            // 
+            // jarvisTableToolStripMenuItem
+            // 
+            this.jarvisTableToolStripMenuItem.Name = "jarvisTableToolStripMenuItem";
+            this.jarvisTableToolStripMenuItem.Size = new System.Drawing.Size(224, 26);
+            this.jarvisTableToolStripMenuItem.Text = "Jarvis table";
+            this.jarvisTableToolStripMenuItem.Click += new System.EventHandler(this.jarvisTableToolStripMenuItem_Click);
             // 
             // Form1
             // 
@@ -149,6 +158,7 @@
         private System.Windows.Forms.ToolStripMenuItem byDefenitionToolStripMenuItem;
         private System.Windows.Forms.ToolStripMenuItem jarvisToolStripMenuItem;
         private System.Windows.Forms.ToolStripMenuItem comparisonTableToolStripMenuItem;
+        private System.Windows.Forms.ToolStripMenuItem jarvisTableToolStripMenuItem;
     }
 }
 
